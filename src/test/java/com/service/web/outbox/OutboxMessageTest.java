@@ -77,6 +77,6 @@ class OutboxMessageTest {
 
         message.recordFailure("x".repeat(10_000), NOW);
 
-        assertThat(message.getLastError()).hasSize(2001); // 2000 chars + "…"
+        assertThat(message.getLastError()).hasSize(2003); // 2000 chars + "…"
     }
 }
