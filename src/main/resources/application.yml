@@ -1,0 +1,51 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: payment-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/paymentsdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:alexandru1998jurcacristianpostgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}   # Mailpit locally: web UI on http://localhost:8025
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+
+payments:
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_51UlrZh11qVCl0MjtyCBqLJUkBc3ud42msyx0R5Gm0kmdVMIMQkzzQeSAWBc917PJC7vW1Ph7IE3CfOOz4qRl3fEK00YsVcJWFv}          # Stripe Dashboard -> Developers -> API keys (test mode)
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_a795f35a5dd32afff18a2fbbb42d09c90afa29129135776b0fdb78f11c944fc1}     # printed by "stripe listen", or from the Dashboard endpoint
+    success-url: ${CHECKOUT_SUCCESS_URL:http://localhost:8081/payment-success.html}
+    cancel-url: ${CHECKOUT_CANCEL_URL:http://localhost:8081/payment-cancelled.html}
+    session-expiry: 1h
+  booking-api:
+    base-url: ${BOOKING_API_URL:http://localhost:8080}
+    webhook-secret: ${BOOKING_WEBHOOK_SECRET:apn64Qoy41e0qORH7l8Fa5/2PjW6311n6Hh3AqMQMoC1JM8UG1H0Jo98Mg7FSIZ}
+    service-token: ${BOOKING_SERVICE_TOKEN:JLwCMDJVZWDROWU6bn0fxPMzTK9xQh+fZYVZ5ykfdQAcVveAs1FmfWKXybobNLuX}
+  mail:
+    from: ${MAIL_FROM:jurcaalex42@gmail.com}
+    provider: ${MAIL_PROVIDER:brevo-api}
+    brevo-api-key: ${BREVO_API_KEY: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}
+  outbox:
+    poll-interval: 10s
+    batch-size: 20
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
