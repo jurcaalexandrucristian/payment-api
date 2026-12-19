@@ -16,7 +16,7 @@ RUN java -Djarmode=tools -jar application.jar extract --layers --destination ext
 # ---------------------------------------------------------------------------
 # Runtime stage: small JRE image, runs as a non-root user
 # ---------------------------------------------------------------------------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 RUN addgroup -S spring && adduser -S spring -G spring
 WORKDIR /application
